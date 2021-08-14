@@ -171,13 +171,12 @@
       "ResetOnInit": true
     },
     {
-      "Name": "EnergyAware",
-      "Path": "/proc/sys/kernel/sched_energy_aware",
+      "Name": "DoubleTapToWakeEnable",
+      "Path": "/sys/touchpanel/double_tap",
       "Values": [
-        "0",
-        "1"
-      ],
-      "ResetOnInit": true
+        "1",
+        "0"
+      ]
     },
     {
       "Name": "PowerHALMainState",
@@ -270,12 +269,6 @@
       "Node": "LLCCBWMinFreq",
       "Duration": 0,
       "Value": "2597"
-    },
-    {
-      "PowerHint": "LAUNCH",
-      "Node": "EnergyAware",
-      "Duration": 5000,
-      "Value": "0"
     },
     {
       "PowerHint": "LAUNCH",
