@@ -203,6 +203,10 @@ ro.frp.pst=/dev/block/bootdevice/by-name/frp
 persist.log.tag.HWUI=S
 persist.log.tag.hwcomposer=S
 
+# HWUI
+persist.log.tag.HWUI=S
+persist.log.tag.hwcomposer=S
+
 # FS-verity
 ro.apk_verity.mode=2
 
