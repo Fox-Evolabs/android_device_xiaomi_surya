@@ -17,7 +17,8 @@ $(call inherit-product, device/xiaomi/surya/device.mk)
 $(call inherit-product, vendor/lineage/config/common_full_phone.mk)
 
 # Lunaris Flag
-TARGET_ENABLE_BLUR := false
+TARGET_ENABLE_BLUR := true
+TARGET_LOW_END_BLUR := true
 WITH_GMS := true
 TARGET_BOOT_ANIMATION_RES := 1080
 TARGET_DISABLE_MATLOG := true
