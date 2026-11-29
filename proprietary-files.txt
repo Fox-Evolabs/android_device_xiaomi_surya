@@ -533,42 +533,6 @@ vendor/etc/init/vendor.qti.hardware.dsp@1.0-service.rc
 vendor/etc/seccomp_policy/vendor.qti.hardware.dsp.policy
 -vendor/lib64/vendor.qti.hardware.dsp@1.0.so
 
-# Dolby - from DolbyAtmos-MotoG52-MagiskModule-20230921032815
-etc/default-permissions/default-com.dolby.daxservice.xml
-etc/default-permissions/default-com.motorola.dolby.dolbyui.xml
-etc/permissions/com.motorola.software.dolbyui.xml
-etc/permissions/privapp-com.dolby.daxservice.xml
-etc/permissions/privapp-com.motorola.dolby.dolbyui.xml
-etc/sysconfig/config-com.dolby.daxservice.xml
-etc/sysconfig/config-com.motorola.dolby.dolbyui.xml
--priv-app/MotoDolbyDax3/MotoDolbyDax3.apk
--priv-app/daxService/daxService.apk
-vendor/bin/hw/vendor.dolby.hardware.dms@2.0-service
-vendor/etc/dolby/dax-default.xml
-vendor/etc/media_codecs_dolby_audio.xml
-vendor/etc/init/vendor.dolby.hardware.dms@2.0-service.rc
--vendor/etc/vintf/manifest/manifest_vendor.dolby.hardware.dms.xml
-vendor/lib/libdapparamstorage.so
-vendor/lib/libdeccfg.so
-vendor/lib/libstagefright_soft_ac4dec.so
-vendor/lib/libstagefright_soft_ddpdec.so
-vendor/lib/libstagefrightdolby.so
-vendor/lib/soundfx/libswdap.so
-vendor/lib/soundfx/libswgamedap.so
-vendor/lib/soundfx/libswvqe.so
-vendor/lib/vendor.dolby.hardware.dms@2.0.so
-vendor/lib64/libdapparamstorage.so
-vendor/lib64/libdeccfg.so
-vendor/lib64/libdlbdsservice.so
-vendor/lib64/libstagefright_soft_ac4dec.so
-vendor/lib64/libstagefright_soft_ddpdec.so
-vendor/lib64/libstagefrightdolby.so
-vendor/lib64/soundfx/libswdap.so
-vendor/lib64/soundfx/libswgamedap.so
-vendor/lib64/soundfx/libswvqe.so
-vendor/lib64/vendor.dolby.hardware.dms@2.0-impl.so
-vendor/lib64/vendor.dolby.hardware.dms@2.0.so
-
 # Fingerprint
 vendor/etc/permissions/com.fingerprints.extension.xml
 vendor/framework/com.fingerprints.extension.jar
