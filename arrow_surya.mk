@@ -15,8 +15,8 @@ $(call inherit-product, device/xiaomi/surya/device.mk)
 $(call inherit-product, vendor/arrow/config/common.mk)
 
 # ArrowOS flags
-DEVICE_MAINTAINER := kylieeXD
-DEVICE_MAINTAINER_LINK := https://saweria.co/CilokG
+DEVICE_MAINTAINER := Foxxesky
+DEVICE_MAINTAINER_LINK := https://sociabuzz.com/foxesky/tribe
 ARROW_GAPPS := false
 
 # Bootanimation

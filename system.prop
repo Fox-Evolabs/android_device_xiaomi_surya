@@ -54,6 +54,14 @@ ro.telephony.handle_audio_direction_changes_between_call_state_changes=false
 
 # Additional
 # Hardware Description
-ro.device.chipset=Qualcomm® Snapdragon 732G
+ro.device.chipset=Snapdragon 732G
 ro.device.display_resolution=6.67" IPS LCD 1080x2400
-ro.device.colorbody_phone=Cobalt Blue, Shadow Gray
+
+# Hardware Description
+ro.ext.maintainer=Foxxesky
+ro.device.maintainer_link=https://sociabuzz.com/foxesky/tribe
+ro.ext.model=M2007J20CG     
+ro.ext.processor=Snapdragon 732G   
+ro.ext.battery=5160 mAh
+ro.ext.camera.front=20MP
+ro.ext.camera.rear=64MP
