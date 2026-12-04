@@ -294,6 +294,8 @@ PRODUCT_ENFORCE_RRO_TARGETS += *
 PRODUCT_PACKAGES += \
     J20CCarrierConfig \
     J20CFrameworks \
+    J20CLockStyles \
+    J20COptimizationEngine \
     J20CSettings \
     J20CSettingsProvider \
     J20CSystemUI \
@@ -302,6 +304,7 @@ PRODUCT_PACKAGES += \
     KarnaFrameworks \
     KarnaSettingsProvider \
     KarnaWifiResources \
+    J20CLauncher3 \
     NexusLauncherOverlay \
     SuryaFrameworks \
     SuryaSettingsProvider \
