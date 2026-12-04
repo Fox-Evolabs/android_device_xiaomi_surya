@@ -10,7 +10,7 @@ persist.log.tag.CHIUSECASE=S
 
 # Dexopt
 pm.dexopt.first-boot=quicken
-pm.dexopt.bg-dexopt=everything
+pm.dexopt.bg-dexopt=speed-profile
 
 # FUSE
 persist.sys.fuse.passthrough.enable=true
@@ -35,6 +35,9 @@ ril.subscription.types=RUIM
 # Recovery
 ro.recovery.ui.margin_height=48
 
+
+# UI / rendering
+# keep renderthread default; avoid obsolete scrollingcache tweaks
 # WiFi
 wifi.interface=wlan0
 
