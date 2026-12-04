@@ -194,8 +194,6 @@ public class RefreshSettingsFragment extends PreferenceFragment
 
     private int getStateDrawable(int state) {
         switch (state) {
-            case RefreshUtils.STATE_LOW:
-                return R.drawable.ic_refresh_30;
             case RefreshUtils.STATE_STANDARD:
                 return R.drawable.ic_refresh_60;
             case RefreshUtils.STATE_HIGH:
@@ -232,7 +230,6 @@ public class RefreshSettingsFragment extends PreferenceFragment
         private final LayoutInflater inflater;
         private final String[] items = {
                 getResources().getString(R.string.refresh_default),
-                "30 Hz",
                 "60 Hz",
                 "90 Hz",
                 "120 Hz"

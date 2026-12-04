@@ -37,18 +37,15 @@ public final class RefreshUtils {
     protected static boolean isAppInList = false;
 
     protected static final int STATE_DEFAULT = 0;
-    protected static final int STATE_LOW = 1;
-    protected static final int STATE_STANDARD = 2;
-    protected static final int STATE_HIGH = 3;
-    protected static final int STATE_MAXIMUM = 4;
+    protected static final int STATE_STANDARD = 1;
+    protected static final int STATE_HIGH = 2;
+    protected static final int STATE_MAXIMUM = 3;
 
     private static final float REFRESH_STATE_DEFAULT = 60f;
-    private static final float REFRESH_STATE_LOW = 30f;
     private static final float REFRESH_STATE_STANDARD = 60f;
     private static final float REFRESH_STATE_HIGH = 90f;
     private static final float REFRESH_STATE_MAXIMUM = 120f;
 
-    private static final String REFRESH_LOW = "refresh.low=";
     private static final String REFRESH_STANDARD = "refresh.standard=";
     private static final String REFRESH_HIGH = "refresh.high=";
     private static final String REFRESH_MAXIMUM = "refresh.maximum=";
@@ -79,8 +76,7 @@ public final class RefreshUtils {
         String value = mSharedPrefs.getString(REFRESH_CONTROL, null);
 
         if (value == null || value.isEmpty()) {
-            value = REFRESH_LOW + ":" + REFRESH_STANDARD + ":" +
-                    REFRESH_HIGH + ":" + REFRESH_MAXIMUM;
+            value = REFRESH_STANDARD + ":" + REFRESH_HIGH + ":" + REFRESH_MAXIMUM;
             writeValue(value);
         }
         return value;
@@ -90,24 +86,27 @@ public final class RefreshUtils {
         String value = getValue();
         value = value.replace(packageName + ",", "");
         String[] modes = value.split(":");
+        if (modes.length < 3) {
+            modes = new String[] { REFRESH_STANDARD, REFRESH_HIGH, REFRESH_MAXIMUM };
+        }
         String finalString;
 
         switch (mode) {
-            case STATE_LOW:
+            case STATE_STANDARD:
                 modes[0] = modes[0] + packageName + ",";
                 break;
-            case STATE_STANDARD:
+            case STATE_HIGH:
                 modes[1] = modes[1] + packageName + ",";
                 break;
-            case STATE_HIGH:
+            case STATE_MAXIMUM:
                 modes[2] = modes[2] + packageName + ",";
                 break;
-            case STATE_MAXIMUM:
-                modes[3] = modes[3] + packageName + ",";
+            case STATE_DEFAULT:
+            default:
                 break;
         }
 
-        finalString = modes[0] + ":" + modes[1] + ":" + modes[2] + ":" + modes[3];
+        finalString = modes[0] + ":" + modes[1] + ":" + modes[2];
 
         writeValue(finalString);
     }
@@ -116,14 +115,23 @@ public final class RefreshUtils {
         String value = getValue();
         String[] modes = value.split(":");
         int state = STATE_DEFAULT;
-        if (modes[0].contains(packageName + ",")) {
-            state = STATE_LOW;
-        } else if (modes[1].contains(packageName + ",")) {
-            state = STATE_STANDARD;
-        } else if (modes[2].contains(packageName + ",")) {
-            state = STATE_HIGH;
-        } else if (modes[3].contains(packageName + ",")) {
-            state = STATE_MAXIMUM;
+        if (modes.length == 4) {
+            // Legacy 30/60/90/120 format: drop 30Hz bucket.
+            if (modes[1].contains(packageName + ",")) {
+                state = STATE_STANDARD;
+            } else if (modes[2].contains(packageName + ",")) {
+                state = STATE_HIGH;
+            } else if (modes[3].contains(packageName + ",")) {
+                state = STATE_MAXIMUM;
+            }
+        } else if (modes.length >= 3) {
+            if (modes[0].contains(packageName + ",")) {
+                state = STATE_STANDARD;
+            } else if (modes[1].contains(packageName + ",")) {
+                state = STATE_HIGH;
+            } else if (modes[2].contains(packageName + ",")) {
+                state = STATE_MAXIMUM;
+            }
         }
         return state;
     }
@@ -135,34 +143,55 @@ public final class RefreshUtils {
         float minrate = defaultMinRate;
         isAppInList = false;
 
-            if (value != null) {
+        if (value != null) {
             modes = value.split(":");
 
-            if (modes[0].contains(packageName + ",")) {
-                maxrate = REFRESH_STATE_LOW;
-                if (minrate > maxrate) {
-                minrate = maxrate;
-                }
-                isAppInList = true;
+            if (modes.length >= 3) {
+                if (modes[0].contains(packageName + ",")) {
+                    maxrate = REFRESH_STATE_STANDARD;
+                    if (minrate > maxrate) {
+                        minrate = maxrate;
+                    }
+                    isAppInList = true;
                 } else if (modes[1].contains(packageName + ",")) {
-                maxrate = REFRESH_STATE_STANDARD;
-                if (minrate > maxrate) {
-                minrate = maxrate;
-                }
-                isAppInList = true;
+                    maxrate = REFRESH_STATE_HIGH;
+                    if (minrate > maxrate) {
+                        minrate = maxrate;
+                    }
+                    isAppInList = true;
                 } else if (modes[2].contains(packageName + ",")) {
-                maxrate = REFRESH_STATE_HIGH;
-                if (minrate > maxrate) {
-                minrate = maxrate;
+                    maxrate = REFRESH_STATE_MAXIMUM;
+                    minrate = maxrate;
+                    isAppInList = true;
                 }
-                isAppInList = true;
+            } else if (modes.length == 4) {
+                // Legacy 30/60/90/120 format
+                if (modes[0].contains(packageName + ",")) {
+                    maxrate = REFRESH_STATE_STANDARD;
+                    if (minrate > maxrate) {
+                        minrate = maxrate;
+                    }
+                    isAppInList = true;
+                } else if (modes[1].contains(packageName + ",")) {
+                    maxrate = REFRESH_STATE_STANDARD;
+                    if (minrate > maxrate) {
+                        minrate = maxrate;
+                    }
+                    isAppInList = true;
+                } else if (modes[2].contains(packageName + ",")) {
+                    maxrate = REFRESH_STATE_HIGH;
+                    if (minrate > maxrate) {
+                        minrate = maxrate;
+                    }
+                    isAppInList = true;
                 } else if (modes[3].contains(packageName + ",")) {
-                maxrate = REFRESH_STATE_MAXIMUM;
-                minrate = maxrate;
-                isAppInList = true;
+                    maxrate = REFRESH_STATE_MAXIMUM;
+                    minrate = maxrate;
+                    isAppInList = true;
                 }
             }
-            Settings.System.putFloat(mContext.getContentResolver(), KEY_MIN_REFRESH_RATE, minrate);
-            Settings.System.putFloat(mContext.getContentResolver(), KEY_PEAK_REFRESH_RATE, maxrate);
+        }
+        Settings.System.putFloat(mContext.getContentResolver(), KEY_MIN_REFRESH_RATE, minrate);
+        Settings.System.putFloat(mContext.getContentResolver(), KEY_PEAK_REFRESH_RATE, maxrate);
     }
 }

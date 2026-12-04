@@ -47,16 +47,25 @@ public class RefreshTileService extends TileService {
         for (Display.Mode m : modes) {
             float rate = Float.valueOf(String.format(Locale.US, "%.02f", m.getRefreshRate()));
             if (m.getPhysicalWidth() == mode.getPhysicalWidth() &&
-                m.getPhysicalHeight() == mode.getPhysicalHeight()) {
+                m.getPhysicalHeight() == mode.getPhysicalHeight() &&
+                rate >= 60.0f) {
                 availableRates.add(rate);
             }
+        }
+        if (availableRates.isEmpty()) {
+            availableRates.add(60.0f);
+            availableRates.add(120.0f);
         }
         syncFromSettings();
     }
 
     private int getSettingOf(String key) {
         float rate = Settings.System.getFloat(context.getContentResolver(), key, 120);
-        return availableRates.indexOf(Float.valueOf(String.format(Locale.US, "%.02f", rate)));
+        int idx = availableRates.indexOf(Float.valueOf(String.format(Locale.US, "%.02f", rate)));
+        if (idx < 0) {
+            idx = availableRates.size() - 1;
+        }
+        return idx;
     }
 
     private void syncFromSettings() {
@@ -84,6 +93,9 @@ public class RefreshTileService extends TileService {
 
     private void updateTileView() {
         String displayText;
+        if (availableRates.isEmpty()) return;
+        if (activeRateMin < 0 || activeRateMin >= availableRates.size()) activeRateMin = 0;
+        if (activeRateMax < 0 || activeRateMax >= availableRates.size()) activeRateMax = availableRates.size() - 1;
         float min = availableRates.get(activeRateMin);
         float max = availableRates.get(activeRateMax);
 
