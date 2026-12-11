@@ -38,6 +38,9 @@ media.stagefright.enable-scan=true
 mmp.enable.3g2=true
 persist.mm.enable.prefetch=true
 
+# Enable Blur
+ro.surface_flinger.supports_background_blur=1
+
 # Radio
 ril.subscription.types=RUIM
 
